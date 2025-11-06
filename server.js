@@ -18,7 +18,27 @@ dotenv.config();
 // 2. Initialize app
 const app = express();
 
-app.use(cors());
+// Define allowed origins
+const allowedOrigins = [
+	'http://localhost:5173', // Local frontend
+	'https://server-bnvf.onrender.com', // backend domain (self)
+	'https://client-7y34.onrender.com', // Replace with your actual Render frontend URL once it's deployed
+];
+
+// Configure CORS properly
+app.use(
+	cors({
+		origin: function (origin, callback) {
+			if (!origin || allowedOrigins.includes(origin)) {
+				callback(null, true);
+			} else {
+				console.log('❌ Blocked by CORS:', origin);
+				callback(new Error('CORS not allowed for this origin'));
+			}
+		},
+		credentials: true,
+	})
+);
 
 app.post('/checkout/webhook', express.raw({ type: 'application/json' }), stripeWebhook);
 
