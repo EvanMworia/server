@@ -22,7 +22,8 @@ const app = express();
 const allowedOrigins = [
 	'http://localhost:5173', // Local frontend
 	'https://server-bnvf.onrender.com', // backend domain (self)
-	'https://client-7y34.onrender.com', // Replace with your actual Render frontend URL once it's deployed
+	'https://client-7y34.onrender.com', // Render frontend URL
+	'https://42c6240be539.ngrok-free.app',
 ];
 
 // Configure CORS properly
