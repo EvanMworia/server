@@ -24,6 +24,7 @@ const allowedOrigins = [
 	'https://server-bnvf.onrender.com', // backend domain (self)
 	'https://client-7y34.onrender.com', // Render frontend URL
 	'https://42c6240be539.ngrok-free.app',
+	'https://marketplace-v01.netlify.app',
 ];
 
 // Configure CORS properly
